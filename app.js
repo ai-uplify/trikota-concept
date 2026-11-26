@@ -119,8 +119,8 @@
       ['benefit-4-consultation.png','consult','consultText'],
       ['benefit-5-exchange.png','exchange','exchangeText']
     ];
-    return `<section class="hero container"><div class="hero-slide"><img src="hero-${lang}.png" alt="${t('aboutText')}"><button class="hero-arrow left" disabled aria-label="Назад">‹</button><button class="hero-arrow right" disabled aria-label="Далі">›</button><div class="hero-dots"><button class="active" aria-label="Слайд 1"></button></div></div></section>
-      <section class="section container promo-grid">${['women','men','kids'].map(s=>`<a href="#/catalog/${s}"><img src="cat2-${s}-${lang}-960.png" alt="${sectionNames[s]()}" loading="eager"></a>`).join('')}<a class="delivery-banner" href="#/delivery"><img src="delivery-${lang}.png" alt="${t('payment')}" loading="lazy"></a></section>
+    return `<section class="hero container"><div class="hero-slide"><img src="hero-${lang}.png?v=b3" alt="${t('aboutText')}"><button class="hero-arrow left" disabled aria-label="Назад">‹</button><button class="hero-arrow right" disabled aria-label="Далі">›</button><div class="hero-dots"><button class="active" aria-label="Слайд 1"></button></div></div></section>
+      <section class="section container promo-grid">${['women','men','kids'].map(s=>`<a href="#/catalog/${s}"><img src="cat2-${s}-${lang}-960.png?v=b3" alt="${sectionNames[s]()}" loading="eager"></a>`).join('')}<a class="delivery-banner" href="#/delivery"><img src="delivery-${lang}.png?v=b3" alt="${t('payment')}" loading="lazy"></a></section>
       ${shelf(t('new'),newItems,t('new').slice(0,-1),'#/catalog/women')}
       ${shelf(t('hits'),hits,state.lang === 'uk' ? 'Хіт' : 'Хит','#/catalog/women')}
       ${shelf(t('sale'),sale,t('sale'),'#/catalog/women?sub=sale')}
