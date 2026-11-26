@@ -59,3 +59,30 @@ window.STORE_DATA = {
     }
   }
 };
+
+// Brief 07d: concise storefront copy and one neutral prototype disclosure.
+Object.assign(window.STORE_DATA.i18n.uk, {
+  categoriesText:'Жіночий, чоловічий і дитячий одяг.',
+  newText:'Приклад добірки: товари, ціни та фото умовні.',
+  catalogIntro:'Приклад каталогу: товари, ціни та зображення умовні.',
+  descriptionText:'Приклад товару: назва, ціна та зображення умовні.',
+  demoLine:'Приклад товару — дані та зображення умовні.',
+  wideChoice:'Одяг для родини',
+  wideChoiceText:'Жіночі, чоловічі та дитячі моделі',
+  aboutLead:'У магазині є жіночий, чоловічий і дитячий одяг.'
+});
+Object.assign(window.STORE_DATA.i18n.ru, {
+  categoriesText:'Женская, мужская и детская одежда.',
+  newText:'Пример подборки: товары, цены и фото условные.',
+  catalogIntro:'Пример каталога: товары, цены и изображения условные.',
+  descriptionText:'Пример товара: название, цена и изображение условные.',
+  demoLine:'Пример товара — данные и изображение условные.',
+  sortDefault:'По умолчанию',
+  sortLow:'Сначала дешевле',
+  sortHigh:'Сначала дороже',
+  viewCatalog:'Смотреть каталог',
+  chooseSize:'Выбрать размер'
+  ,wideChoice:'Одежда для семьи'
+  ,wideChoiceText:'Женские, мужские и детские модели'
+  ,aboutLead:'В магазине есть женская, мужская и детская одежда.'
+});
