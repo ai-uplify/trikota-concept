@@ -1,88 +1,898 @@
-window.STORE_DATA = {
-  products: [
-    {id:'w1',category:'women',name:{uk:'Сукня міді',ru:'Платье миди'},price:1890,sizes:['S','M','L','XL'],colors:['plum','sand'],shape:'dress'},
-    {id:'w2',category:'women',name:{uk:'Костюм повсякденний',ru:'Костюм повседневный'},price:2450,sizes:['S','M','L'],colors:['lavender','graphite'],shape:'set'},
-    {id:'w3',category:'women',name:{uk:'Блуза вільного крою',ru:'Блуза свободного кроя'},price:1250,sizes:['S','M','L','XL'],colors:['white','plum'],shape:'blouse'},
-    {id:'w4',category:'women',name:{uk:'Кардиган базовий',ru:'Кардиган базовый'},price:1650,sizes:['M','L','XL'],colors:['sand','lavender'],shape:'cardigan'},
-    {id:'m1',category:'men',name:{uk:'Сорочка класична',ru:'Рубашка классическая'},price:1490,sizes:['M','L','XL','XXL'],colors:['white','blue'],shape:'shirt'},
-    {id:'m2',category:'men',name:{uk:'Светр базовий',ru:'Свитер базовый'},price:1590,sizes:['M','L','XL'],colors:['graphite','plum'],shape:'sweater'},
-    {id:'m3',category:'men',name:{uk:'Штани прямого крою',ru:'Брюки прямого кроя'},price:1790,sizes:['M','L','XL','XXL'],colors:['graphite','sand'],shape:'pants'},
-    {id:'m4',category:'men',name:{uk:'Худі лаконічне',ru:'Худи лаконичное'},price:890,sizes:['S','M','L','XL'],colors:['white','blue'],shape:'hoodie'},
-    {id:'k1',category:'kids',name:{uk:'Футболка дитяча',ru:'Футболка детская'},price:590,sizes:['104','116','128','140'],colors:['lavender','blue'],shape:'kidtee'},
-    {id:'k2',category:'kids',name:{uk:'Шорти дитячі',ru:'Шорты детские'},price:990,sizes:['104','116','128','140'],colors:['plum','sand'],shape:'shorts'},
-    {id:'k3',category:'kids',name:{uk:'Сукня дитяча',ru:'Платье детское'},price:1190,sizes:['104','116','128'],colors:['lavender','plum'],shape:'kiddress'},
-    {id:'k4',category:'kids',name:{uk:'Комбінезон дитячий',ru:'Комбинезон детский'},price:1390,sizes:['116','128','140'],colors:['blue','graphite'],shape:'jumpsuit'}
-  ],
-  colors:{plum:'#761787',lavender:'#C89BD2',sand:'#D7C5AE',graphite:'#403947',white:'#F8F7F4',blue:'#657EA8'},
-  i18n:{
-    uk:{
-      conceptBanner:'Макет-концепт. Товари, ціни та фото умовні, у робочому магазині підтягуються з каталогу.',
-      menu:'Меню',close:'Закрити',home:'Головна',women:'Жіночий',men:'Чоловічий',kids:'Дитячий',about:'Про нас',delivery:'Оплата і доставка',returns:'Обмін і повернення',contacts:'Контакти',
-      search:'Пошук',searchPlaceholder:'Пошук демо-товарів',favorites:'Обране',favoritesHint:'Обране доступне у робочому магазині',cart:'Кошик',language:'Мова',
-      heroEyebrow:'',heroTitle:'Одяг для всієї родини',heroText:'Жіночий, чоловічий і дитячий одяг від турецьких та українських виробників.',viewCatalog:'Переглянути каталог',contactUs:'Написати нам',
-      categories:'Обирайте для кожного',categoriesText:'Три напрями каталогу — в одному легкому просторі.',categoryDesc:{women:'Сукні, костюми й база',men:'Сорочки, светри й штани',kids:'Зручні моделі для дітей'},
-      benefits:'Чому обирають нас',freeDelivery:'Безкоштовна доставка',freeDeliveryText:'Для замовлень від 10 000 ₴',wideChoice:'Широкий вибір',wideChoiceText:'Найширший вибір жіночого одягу',direct:'Прямі поставки',directText:'Від виробників із Туреччини та України',fast:'Швидка консультація',fastText:'Швидко реагуємо на звернення',exchange:'Обмін 14 днів',exchangeText:'Згідно із законодавством України',
-      newItems:'Новинки',newText:'Демонстраційна добірка для візуалізації майбутнього каталогу.',allWomen:'Усе жіноче',
-      aboutTitle:'Про магазин',aboutLead:'«ТриКота» в Одесі — найширший вибір жіночого одягу на будь-який смак: від модних моделей до консервативної класики, у різних розмірах.',aboutText:'Ми працюємо з турецькими й українськими виробниками. Прямі поставки допомагають поєднувати хорошу якість та адекватну ціну.',moreAbout:'Докладніше про нас',
-      deliveryShort:'Доставка й оплата',deliveryShortText:'Нова пошта та Укрпошта. Оплата на рахунок або картку через Приват24 чи monobank.',details:'Усі умови',
-      catalogTitle:{women:'Жіночий одяг',men:'Чоловічий одяг',kids:'Дитячий одяг'},catalogIntro:'Демо-товари з умовними цінами та векторними ілюстраціями.',filters:'Фільтри',size:'Розмір',color:'Колір',price:'Ціна до',all:'Усі',sort:'Сортування',sortDefault:'За замовчуванням',sortLow:'Спочатку дешевші',sortHigh:'Спочатку дорожчі',reset:'Скинути',found:'Знайдено',items:'товарів',empty:'За вибраними фільтрами товарів немає.',emptyHint:'Скиньте фільтри або змініть параметри.',
-      demo:'Демо',illustration:'Ілюстрація',examplePrice:'Прикладова ціна',viewProduct:'Переглянути товар',
-      product:'Товар',chooseSize:'Оберіть розмір',chooseColor:'Оберіть колір',quantity:'Кількість',decrease:'Зменшити кількість',increase:'Збільшити кількість',addToCart:'В кошик',added:'Додано в кошик',deliveryNote:'Безкоштовна доставка від 10 000 ₴',paymentNote:'На рахунок; карткою Приват24/monobank; післяплата Новою поштою — з передоплатою 100–200 грн; Укрпошта — лише повна оплата',returnsNote:'Обмін і повернення протягом 14 днів',description:'Опис',descriptionText:'Демонстраційна позиція майбутнього каталогу. Назва, ціна, варіанти та ілюстрації умовні.',care:'Склад і догляд',careText:'Точний склад тканини та рекомендації з догляду ще не надані постачальником. У робочому магазині ці дані потрібно заповнити для кожного товару до публікації.',sizeGuide:'Умовна розмірна сітка для макета. Точні заміри уточнюйте у менеджера.',fulfillmentTitle:'Доставка, оплата, обмін',fulfillmentShipping:'Нова пошта або Укрпошта. Доставку оплачує покупець; від 10 000 ₴ — безкоштовно.',fulfillmentPayment:'На рахунок, картку Приват24/monobank. Післяплата Новою поштою — з передоплатою 100–200 грн; Укрпошта — лише повна оплата.',fulfillmentReturns:'Обмін і повернення протягом 14 днів згідно із законодавством України.',similar:'Схожі товари',breadcrumbsHome:'Головна',viewFront:'Спереду',viewBack:'Ззаду',viewDetail:'Деталь',viewColor:'У кольорі',selectOptions:'Оберіть розмір і колір',color_plum:'сливовий',color_lavender:'лавандовий',color_sand:'пісочний',color_graphite:'графітовий',color_white:'білий',color_blue:'синій',
-      cartTitle:'Ваш кошик',cartEmpty:'Кошик поки порожній.',continueShopping:'Перейти до каталогу',remove:'Видалити',subtotal:'Разом',freeReached:'Безкоштовна доставка доступна',freeLeft:'До безкоштовної доставки залишилося',checkout:'Оформити',checkoutDisabled:'У макеті оформлення вимкнено',
-      aboutPageTitle:'Про нас',aboutPageLead:'Одяг для всієї родини з увагою до вибору та консультації.',aboutP2:'Ми працюємо виключно з турецькими й українськими виробниками. Прямий вихід на виробників і співпраця з фабриками дають змогу пропонувати хорошу якість за адекватною ціною.',aboutP3:'Ми швидко реагуємо на звернення, а уважні консультанти допомагають покупцям.',
-      deliveryPageTitle:'Оплата і доставка',deliveryLead:'Оберіть зручний спосіб оплати та отримання замовлення.',paymentMethods:'Способи оплати',pay1:'Оплата на рахунок.',pay2:'Оплата на картку через Приват24 або monobank.',pay3:'Накладений платіж у відділенні Нової пошти — лише з передоплатою 100–200 грн.',pay4:'Для відправлення Укрпоштою потрібна повна оплата. Післяплати на Укрпошті немає.',shipping:'Доставка',ship1:'Нова пошта.',ship2:'Укрпошта.',ship3:'Доставку оплачує покупець за тарифами перевізника.',ship4:'Для замовлень від 10 000 ₴ доставка безкоштовна.',
-      returnsPageTitle:'Обмін і повернення',returnsLead:'Обмін і повернення товару здійснюються згідно із законодавством України протягом 14 днів.',returnsContact:'Щоб уточнити умови для конкретного товару, зверніться до менеджера.',
-      contactsPageTitle:'Контакти',address:'Адреса',addressText:'6 км Овідіопольської дороги, Одеса, Україна',phones:'Телефони',schedule:'Графік роботи',monWed:'Понеділок–середа',thu:'Четвер',fri:'П’ятниця',sat:'Субота',sun:'Неділя',dayOff:'вихідний',
-      contactInfo:'Контактна інформація',footerText:'Жіночий, чоловічий і дитячий одяг в Одесі.',information:'Інформація',catalog:'Каталог',rights:'Концепт-прев’ю. Без реальних замовлень та оплати.',
-      notFound:'Сторінку не знайдено',notFoundText:'Перевірте адресу або поверніться на головну.',backHome:'На головну'
-    },
-    ru:{
-      conceptBanner:'Макет-концепт. Товары, цены и фото условные, в рабочем магазине загружаются из каталога.',
-      menu:'Меню',close:'Закрыть',home:'Главная',women:'Женский',men:'Мужской',kids:'Детский',about:'О нас',delivery:'Оплата и доставка',returns:'Обмен и возврат',contacts:'Контакты',
-      search:'Поиск',searchPlaceholder:'Поиск демо-товаров',favorites:'Избранное',favoritesHint:'Избранное доступно в рабочем магазине',cart:'Корзина',language:'Язык',
-      heroEyebrow:'',heroTitle:'Одежда для всей семьи',heroText:'Женская, мужская и детская одежда от турецких и украинских производителей.',viewCatalog:'Смотреть каталог',contactUs:'Написать нам',
-      categories:'Выбирайте для каждого',categoriesText:'Три направления каталога — в одном лёгком пространстве.',categoryDesc:{women:'Платья, костюмы и база',men:'Рубашки, свитеры и брюки',kids:'Удобные модели для детей'},
-      benefits:'Почему выбирают нас',freeDelivery:'Бесплатная доставка',freeDeliveryText:'Для заказов от 10 000 ₴',wideChoice:'Широкий выбор',wideChoiceText:'Самый широкий выбор женской одежды',direct:'Прямые поставки',directText:'От производителей из Турции и Украины',fast:'Быстрая консультация',fastText:'Быстро отвечаем на обращения',exchange:'Обмен 14 дней',exchangeText:'Согласно законодательству Украины',
-      newItems:'Новинки',newText:'Демонстрационная подборка для визуализации будущего каталога.',allWomen:'Всё женское',
-      aboutTitle:'О магазине',aboutLead:'«ТриКота» в Одессе — самый широкий выбор женской одежды на любой вкус: от модных моделей до консервативной классики, в разных размерах.',aboutText:'Мы работаем с турецкими и украинскими производителями. Прямые поставки помогают сочетать хорошее качество и адекватную цену.',moreAbout:'Подробнее о нас',
-      deliveryShort:'Доставка и оплата',deliveryShortText:'Новая почта и Укрпочта. Оплата на счёт или карту через Приват24 или monobank.',details:'Все условия',
-      catalogTitle:{women:'Женская одежда',men:'Мужская одежда',kids:'Детская одежда'},catalogIntro:'Демо-товары с условными ценами и векторными иллюстрациями.',filters:'Фильтры',size:'Размер',color:'Цвет',price:'Цена до',all:'Все',sort:'Сортировка',sortDefault:'По умолчанию',sortLow:'Сначала дешевле',sortHigh:'Сначала дороже',reset:'Сбросить',found:'Найдено',items:'товаров',empty:'По выбранным фильтрам товаров нет.',emptyHint:'Сбросьте фильтры или измените параметры.',
-      demo:'Демо',illustration:'Иллюстрация',examplePrice:'Примерная цена',viewProduct:'Смотреть товар',
-      product:'Товар',chooseSize:'Выберите размер',chooseColor:'Выберите цвет',quantity:'Количество',decrease:'Уменьшить количество',increase:'Увеличить количество',addToCart:'В корзину',added:'Добавлено в корзину',deliveryNote:'Бесплатная доставка от 10 000 ₴',paymentNote:'На счёт; картой Приват24/monobank; наложенный платёж Новой почтой — с предоплатой 100–200 грн; Укрпочта — только полная оплата',returnsNote:'Обмен и возврат в течение 14 дней',description:'Описание',descriptionText:'Демонстрационная позиция будущего каталога. Название, цена, варианты и иллюстрации условные.',care:'Состав и уход',careText:'Точный состав ткани и рекомендации по уходу ещё не предоставлены поставщиком. В рабочем магазине эти данные нужно заполнить для каждого товара до публикации.',sizeGuide:'Условная размерная сетка для макета. Точные замеры уточняйте у менеджера.',fulfillmentTitle:'Доставка, оплата, обмен',fulfillmentShipping:'Новая почта или Укрпочта. Доставку оплачивает покупатель; от 10 000 ₴ — бесплатно.',fulfillmentPayment:'На счёт, карту Приват24/monobank. Наложенный платёж Новой почтой — с предоплатой 100–200 грн; Укрпочта — только полная оплата.',fulfillmentReturns:'Обмен и возврат в течение 14 дней согласно законодательству Украины.',similar:'Похожие товары',breadcrumbsHome:'Главная',viewFront:'Спереди',viewBack:'Сзади',viewDetail:'Деталь',viewColor:'В цвете',selectOptions:'Выберите размер и цвет',color_plum:'сливовый',color_lavender:'лавандовый',color_sand:'песочный',color_graphite:'графитовый',color_white:'белый',color_blue:'синий',
-      cartTitle:'Ваша корзина',cartEmpty:'Корзина пока пуста.',continueShopping:'Перейти в каталог',remove:'Удалить',subtotal:'Итого',freeReached:'Бесплатная доставка доступна',freeLeft:'До бесплатной доставки осталось',checkout:'Оформить',checkoutDisabled:'В макете оформление отключено',
-      aboutPageTitle:'О нас',aboutPageLead:'Одежда для всей семьи с вниманием к выбору и консультации.',aboutP2:'Мы работаем исключительно с турецкими и украинскими производителями. Прямой выход на производителей и сотрудничество с фабриками позволяют предлагать хорошее качество по адекватной цене.',aboutP3:'Мы быстро реагируем на обращения, а внимательные консультанты помогают покупателям.',
-      deliveryPageTitle:'Оплата и доставка',deliveryLead:'Выберите удобный способ оплаты и получения заказа.',paymentMethods:'Способы оплаты',pay1:'Оплата на расчётный счёт.',pay2:'Оплата на карту через Приват24 или monobank.',pay3:'Наложенный платёж в отделении Новой почты — только с предоплатой 100–200 грн.',pay4:'Для отправки Укрпочтой требуется полная оплата. Наложенного платежа на Укрпочте нет.',shipping:'Доставка',ship1:'Новая почта.',ship2:'Укрпочта.',ship3:'Доставку оплачивает покупатель по тарифам перевозчика.',ship4:'Для заказов от 10 000 ₴ доставка бесплатная.',
-      returnsPageTitle:'Обмен и возврат',returnsLead:'Обмен и возврат товара осуществляются согласно законодательству Украины в течение 14 дней.',returnsContact:'Чтобы уточнить условия для конкретного товара, обратитесь к менеджеру.',
-      contactsPageTitle:'Контакты',address:'Адрес',addressText:'6 км Овидиопольской дороги, Одесса, Украина',phones:'Телефоны',schedule:'График работы',monWed:'Понедельник–среда',thu:'Четверг',fri:'Пятница',sat:'Суббота',sun:'Воскресенье',dayOff:'выходной',
-      contactInfo:'Контактная информация',footerText:'Женская, мужская и детская одежда в Одессе.',information:'Информация',catalog:'Каталог',rights:'Концепт-превью. Без реальных заказов и оплаты.',
-      notFound:'Страница не найдена',notFoundText:'Проверьте адрес или вернитесь на главную.',backHome:'На главную'
-    }
+window.CATALOG = [
+  {
+    "id": "p01",
+    "name": "Сукня жіноче 240тх р.50-62 New батал",
+    "sku": "240тх",
+    "price": 1010.0,
+    "avail": "InStock",
+    "section": "women",
+    "src": "new",
+    "url": "/ua/p3275172997-plate-zhenskoe-240th.html",
+    "desc": "",
+    "images": [
+      "p01-1.jpg",
+      "p01-4.jpg"
+    ],
+    "subcategory": "Сукні",
+    "sizes": [
+      "50",
+      "52",
+      "54",
+      "56",
+      "58",
+      "60",
+      "62"
+    ]
+  },
+  {
+    "id": "p02",
+    "name": "Сукня жіноче 7581ак р.42-48 New",
+    "sku": "7581ак",
+    "price": 1250.0,
+    "avail": "InStock",
+    "section": "women",
+    "src": "new",
+    "url": "/ua/p3275155210-plate-zhenskoe-7581ak.html",
+    "desc": "",
+    "images": [
+      "p02-4.jpg",
+      "p02-1.jpg"
+    ],
+    "subcategory": "Сукні",
+    "sizes": [
+      "42",
+      "44",
+      "46",
+      "48"
+    ]
+  },
+  {
+    "id": "p03",
+    "name": "Сукня жіноче 7583ак р.42-48 New",
+    "sku": "7583ак",
+    "price": 1399.0,
+    "avail": "InStock",
+    "section": "women",
+    "src": "new",
+    "url": "/ua/p3275147335-plate-zhenskoe-7583ak.html",
+    "desc": "",
+    "images": [
+      "p03-4.jpg",
+      "p03-1.jpg"
+    ],
+    "subcategory": "Сукні",
+    "sizes": [
+      "42",
+      "44",
+      "46",
+      "48"
+    ]
+  },
+  {
+    "id": "p04",
+    "name": "Сукня жіноче 7585ак р.42-52 New",
+    "sku": "7585ак",
+    "price": 1199.0,
+    "avail": "InStock",
+    "section": "women",
+    "src": "new",
+    "url": "/ua/p3275117381-plate-zhenskoe-7585ak.html",
+    "desc": "",
+    "images": [
+      "p04-1.jpg",
+      "p04-4.jpg"
+    ],
+    "subcategory": "Сукні",
+    "sizes": [
+      "42",
+      "44",
+      "46",
+      "48",
+      "50",
+      "52"
+    ]
+  },
+  {
+    "id": "p05",
+    "name": "Сукня жіноче 7587ак р.42-48 New",
+    "sku": "7587ак",
+    "price": 1350.0,
+    "avail": "InStock",
+    "section": "women",
+    "src": "new",
+    "url": "/ua/p3275109355-plate-zhenskoe-7587ak.html",
+    "desc": "",
+    "images": [
+      "p05-1.jpg",
+      "p05-4.jpg"
+    ],
+    "subcategory": "Сукні",
+    "sizes": [
+      "42",
+      "44",
+      "46",
+      "48"
+    ]
+  },
+  {
+    "id": "p06",
+    "name": "Сукня жіноча 7586ак р.42-52 New",
+    "sku": "7586ак",
+    "price": 1150.0,
+    "avail": "InStock",
+    "section": "women",
+    "src": "new",
+    "url": "/ua/p3275081508-plate-zhenskoe-7586ak.html",
+    "desc": "",
+    "images": [
+      "p06-1.jpg",
+      "p06-4.jpg"
+    ],
+    "subcategory": "Сукні",
+    "sizes": [
+      "42",
+      "44",
+      "46",
+      "48",
+      "50",
+      "52"
+    ]
+  },
+  {
+    "id": "p07",
+    "name": "Сукня жіноче ошатне 7567ак р.42-48 New",
+    "sku": "7567ак",
+    "price": 1299.0,
+    "avail": "InStock",
+    "section": "women",
+    "src": "new",
+    "url": "/ua/p3275046955-plate-zhenskoe-naryadnoe.html",
+    "desc": "",
+    "images": [
+      "p07-1.jpg",
+      "p07-4.jpg"
+    ],
+    "subcategory": "Сукні",
+    "sizes": [
+      "42",
+      "44",
+      "46",
+      "48"
+    ]
+  },
+  {
+    "id": "p08",
+    "name": "Кофта жіноча 271кв р.48-58 New тепла",
+    "sku": "271кв",
+    "price": 1150.0,
+    "avail": "InStock",
+    "section": "women",
+    "src": "new",
+    "url": "/ua/p3262142373-kofta-zhenskaya-271kv.html",
+    "desc": "",
+    "images": [
+      "p08-1.jpg",
+      "p08-4.jpg"
+    ],
+    "subcategory": "Кофти",
+    "sizes": [
+      "48",
+      "50",
+      "52",
+      "54",
+      "56",
+      "58"
+    ]
+  },
+  {
+    "id": "p09",
+    "name": "Пальто жіноче зимове 270кв. р.50-60 New тепле",
+    "sku": "270кв",
+    "price": 1650.0,
+    "avail": "InStock",
+    "section": "women",
+    "src": "new",
+    "url": "/ua/p3262099076-palto-zhenskoe-zimnee.html",
+    "desc": "",
+    "images": [
+      "p09-1.jpg",
+      "p09-4.jpg"
+    ],
+    "subcategory": "Верхній одяг для жінок",
+    "sizes": [
+      "50",
+      "52",
+      "54",
+      "56",
+      "58",
+      "60"
+    ]
+  },
+  {
+    "id": "p10",
+    "name": "Штани жіночі кльош 2052бе р.42-48 New",
+    "sku": "2052бе",
+    "price": 610.0,
+    "avail": "InStock",
+    "section": "women",
+    "src": "new",
+    "url": "/ua/p3262020776-bryuki-zhenskie-klesh.html",
+    "desc": "",
+    "images": [
+      "p10-1.jpg",
+      "p10-4.jpg"
+    ],
+    "subcategory": "Штани",
+    "sizes": [
+      "42",
+      "44",
+      "46",
+      "48"
+    ]
+  },
+  {
+    "id": "p11",
+    "name": "Кофта жіноча спортивна 2071бе р.46-52 New тепла",
+    "sku": "2071бе",
+    "price": 699.0,
+    "avail": "InStock",
+    "section": "women",
+    "src": "new",
+    "url": "/ua/p3262005799-kofta-zhenskaya-sportivnaya.html",
+    "desc": "",
+    "images": [
+      "p11-1.jpg",
+      "p11-4.jpg"
+    ],
+    "subcategory": "Кофти",
+    "sizes": [
+      "46",
+      "48",
+      "50",
+      "52"
+    ]
+  },
+  {
+    "id": "p12",
+    "name": "Костюм жіночий спортивний 193вч р.48-58 New теплий",
+    "sku": "193вч",
+    "price": 1170.0,
+    "avail": "InStock",
+    "section": "women",
+    "src": "new",
+    "url": "/ua/p3261879375-kostyum-zhenskij-sportivnyj.html",
+    "desc": "",
+    "images": [
+      "p12-1.jpg",
+      "p12-4.jpg"
+    ],
+    "subcategory": "Костюми",
+    "sizes": [
+      "48",
+      "50",
+      "52",
+      "54",
+      "56",
+      "58"
+    ]
+  },
+  {
+    "id": "p13",
+    "name": "Сукня жіноча з розрізом на нозі 7554ак р.42-48",
+    "sku": "7554ак",
+    "price": 1100.0,
+    "avail": "InStock",
+    "section": "women",
+    "src": "women-evening",
+    "url": "/ua/p2802705075-plate-zhenskoe-razrezom.html",
+    "desc": "",
+    "images": [
+      "p13-4.jpg",
+      "p13-1.jpg"
+    ],
+    "subcategory": "Сукні",
+    "sizes": [
+      "42",
+      "44",
+      "46",
+      "48"
+    ]
+  },
+  {
+    "id": "p14",
+    "name": "Сукня жіноча 7521ак р.42-46",
+    "sku": "7521ак",
+    "price": 1050.0,
+    "avail": "InStock",
+    "section": "women",
+    "src": "women-evening",
+    "url": "/ua/p2510024262-plate-zhenskoe-7521ak.html",
+    "desc": "",
+    "images": [
+      "p14-1.jpg",
+      "p14-4.jpg"
+    ],
+    "subcategory": "Сукні",
+    "sizes": [
+      "42",
+      "44",
+      "46"
+    ]
+  },
+  {
+    "id": "p15",
+    "name": "Сукня жіноча ошатна 7512ак р.42-48 New",
+    "sku": "7512ак",
+    "price": 1150.0,
+    "avail": "InStock",
+    "section": "women",
+    "src": "women-evening",
+    "url": "/ua/p2215976205-plate-zhenskoe-naryadnoe.html",
+    "desc": "",
+    "images": [
+      "p15-1.jpg",
+      "p15-4.jpg"
+    ],
+    "subcategory": "Сукні",
+    "sizes": [
+      "42",
+      "44",
+      "46",
+      "48"
+    ]
+  },
+  {
+    "id": "p16",
+    "name": "Сукня жіноча ошатна 7518ак р.42-48",
+    "sku": "7518ак",
+    "price": 940.0,
+    "avail": "InStock",
+    "section": "women",
+    "src": "women-evening",
+    "url": "/ua/p2215928617-plate-zhenskoe-naryadnoe.html",
+    "desc": "",
+    "images": [
+      "p16-1.jpg",
+      "p16-4.jpg"
+    ],
+    "subcategory": "Сукні",
+    "sizes": [
+      "42",
+      "44",
+      "46",
+      "48"
+    ]
+  },
+  {
+    "id": "p17",
+    "name": "Костюм спортивний жіночий 1145ер р.52-58",
+    "sku": "1145ер",
+    "price": 1250.0,
+    "avail": "InStock",
+    "section": "women",
+    "src": "women-warm",
+    "url": "/ua/p2498337424-kostyum-zhenskij-sportivnyj.html",
+    "desc": "",
+    "images": [
+      "p17-1.jpg",
+      "p17-4.jpg"
+    ],
+    "subcategory": "Костюми",
+    "sizes": [
+      "52",
+      "54",
+      "56",
+      "58"
+    ]
+  },
+  {
+    "id": "p18",
+    "name": "Костюм жіночий спортивний 2158мш р.42-52",
+    "sku": "2158мш",
+    "price": 1200.0,
+    "avail": "InStock",
+    "section": "women",
+    "src": "women-warm",
+    "url": "/ua/p2419745189-kostyum-zhenskij-sportivnyj.html",
+    "desc": "",
+    "images": [
+      "p18-4.jpg",
+      "p18-1.jpg"
+    ],
+    "subcategory": "Костюми",
+    "sizes": [
+      "42",
+      "44",
+      "46",
+      "48",
+      "50",
+      "52"
+    ]
+  },
+  {
+    "id": "p19",
+    "name": "Костюм жіночий спортивний 2146мш теплий р.42-56 New",
+    "sku": "2146мш",
+    "price": 1200.0,
+    "avail": "InStock",
+    "section": "women",
+    "src": "women-warm",
+    "url": "/ua/p2342132572-kostyum-zhenskij-sportivnyj.html",
+    "desc": "",
+    "images": [
+      "p19-4.jpg",
+      "p19-1.jpg"
+    ],
+    "subcategory": "Костюми",
+    "sizes": [
+      "42",
+      "44",
+      "46",
+      "48",
+      "50",
+      "52",
+      "54",
+      "56"
+    ]
+  },
+  {
+    "id": "p20",
+    "name": "Сукня жіноча 5297тв р.40-62 New",
+    "sku": "5297тв",
+    "price": 700.0,
+    "avail": "InStock",
+    "section": "women",
+    "src": "sale",
+    "url": "/ua/p2657669891-plate-zhenskoe-5297tv.html",
+    "desc": "",
+    "images": [
+      "p20-1.jpg",
+      "p20-4.jpg"
+    ],
+    "subcategory": "Сукні",
+    "sizes": [
+      "40",
+      "42",
+      "44",
+      "46",
+      "48",
+      "50",
+      "52",
+      "54",
+      "56",
+      "58",
+      "60",
+      "62"
+    ]
+  },
+  {
+    "id": "p21",
+    "name": "Блузка жіноча 813/2.1ар батал р.52-58",
+    "sku": "813/2.1ар",
+    "price": 610.0,
+    "avail": "InStock",
+    "section": "women",
+    "src": "sale",
+    "url": "/ua/p2370457108-bluzka-zhenskaya-81321ar.html",
+    "desc": "",
+    "images": [
+      "p21-1.jpg",
+      "p21-4.jpg"
+    ],
+    "subcategory": "Кофти",
+    "sizes": [
+      "52",
+      "54",
+      "56",
+      "58"
+    ]
+  },
+  {
+    "id": "p22",
+    "name": "Сукня жіноча 1351ки р.42-56",
+    "sku": "1351ки",
+    "price": 590.0,
+    "avail": "InStock",
+    "section": "women",
+    "src": "sale",
+    "url": "/ua/p2291383687-plate-zhenskoe-1351ki.html",
+    "desc": "",
+    "images": [
+      "p22-1.jpg",
+      "p22-4.jpg"
+    ],
+    "subcategory": "Сукні",
+    "sizes": [
+      "42",
+      "44",
+      "46",
+      "48",
+      "50",
+      "52",
+      "54",
+      "56"
+    ]
+  },
+  {
+    "id": "p23",
+    "name": "Плащ жіночий на блискавці 1468ну р.60-62 New",
+    "sku": "1468ну",
+    "price": 1738.0,
+    "avail": "InStock",
+    "section": "women",
+    "src": "sale",
+    "url": "/ua/p2742572334-plasch-zhenskij-molnii.html",
+    "desc": "",
+    "images": [
+      "p23-1.jpg",
+      "p23-4.jpg"
+    ],
+    "subcategory": "Верхній одяг для жінок",
+    "sizes": [
+      "60",
+      "62"
+    ]
+  },
+  {
+    "id": "p24",
+    "name": "Штани жіночі широкі 5305тв р.44-66 New",
+    "sku": "5305тв",
+    "price": 680.0,
+    "avail": "InStock",
+    "section": "women",
+    "src": "sale",
+    "url": "/ua/p2657621707-bryuki-zhenskie-shirokie.html",
+    "desc": "",
+    "images": [
+      "p24-1.jpg",
+      "p24-4.jpg"
+    ],
+    "subcategory": "Штани",
+    "sizes": [
+      "44",
+      "46",
+      "48",
+      "50",
+      "52",
+      "54",
+      "56",
+      "58",
+      "60",
+      "62",
+      "64",
+      "66"
+    ]
+  },
+  {
+    "id": "p25",
+    "name": "Костюм жіночий прогулянковий 141вч батал р.48-58",
+    "sku": "141вч",
+    "price": 850.0,
+    "avail": "InStock",
+    "section": "women",
+    "src": "sale",
+    "url": "/ua/p2291452396-kostyum-zhenskij-progulochnyj.html",
+    "desc": "",
+    "images": [
+      "p25-1.jpg",
+      "p25-4.jpg"
+    ],
+    "subcategory": "Костюми",
+    "sizes": [
+      "48",
+      "50",
+      "52",
+      "54",
+      "56",
+      "58"
+    ]
+  },
+  {
+    "id": "p26",
+    "name": "Костюм чоловічий спортивний 1266юр р.46-60 New",
+    "sku": "1266юр",
+    "price": 1450.0,
+    "avail": "InStock",
+    "section": "men",
+    "src": "men",
+    "url": "/ua/p3265206495-kostyum-muzhskoj-sportivnyj.html",
+    "desc": "",
+    "images": [
+      "p26-1.jpg",
+      "p26-4.jpg"
+    ],
+    "subcategory": "Костюми",
+    "sizes": [
+      "46",
+      "48",
+      "50",
+      "52",
+      "54",
+      "56",
+      "58",
+      "60"
+    ]
+  },
+  {
+    "id": "p27",
+    "name": "Костюм чоловічий прогулянковий 2189мш р.44-54 New",
+    "sku": "2189мш",
+    "price": 1020.0,
+    "avail": "InStock",
+    "section": "men",
+    "src": "men",
+    "url": "/ua/p3177515472-kostyum-muzhskoj-progulochnyj.html",
+    "desc": "",
+    "images": [
+      "p27-1.jpg",
+      "p27-4.jpg"
+    ],
+    "subcategory": "Костюми",
+    "sizes": [
+      "44",
+      "46",
+      "48",
+      "50",
+      "52",
+      "54"
+    ]
+  },
+  {
+    "id": "p28",
+    "name": "Штани чоловічі 15623дг р.46-56 New",
+    "sku": "15623дг л",
+    "price": 850.0,
+    "avail": "InStock",
+    "section": "men",
+    "src": "men",
+    "url": "/ua/p3083028557-shtany-muzhskie-15623dg.html",
+    "desc": "",
+    "images": [
+      "p28-1.jpg",
+      "p28-4.jpg"
+    ],
+    "subcategory": "Штани",
+    "sizes": [
+      "46",
+      "48",
+      "50",
+      "52",
+      "54",
+      "56"
+    ]
+  },
+  {
+    "id": "p29",
+    "name": "Костюм чоловічий спортивний теплий 0111аг р.52-62 New",
+    "sku": "0111аг",
+    "price": 1650.0,
+    "avail": "InStock",
+    "section": "men",
+    "src": "men",
+    "url": "/ua/p3231884692-kostyum-muzhskoj-sportivnyj.html",
+    "desc": "",
+    "images": [
+      "p29-1.jpg",
+      "p29-4.jpg"
+    ],
+    "subcategory": "Костюми",
+    "sizes": [
+      "52",
+      "54",
+      "56",
+      "58",
+      "60",
+      "62"
+    ]
+  },
+  {
+    "id": "p30",
+    "name": "Костюм чоловічий з шортами 185дг New",
+    "sku": "185дг н",
+    "price": 900.0,
+    "avail": "InStock",
+    "section": "men",
+    "src": "men",
+    "url": "/ua/p3083058926-kostyum-muzhskoj-shortami.html",
+    "desc": "",
+    "images": [
+      "p30-1.jpg",
+      "p30-4.jpg"
+    ],
+    "subcategory": "Костюми",
+    "sizes": []
+  },
+  {
+    "id": "p31",
+    "name": "Костюм чоловічий 1830 дг New",
+    "sku": "1830дг н",
+    "price": 1050.0,
+    "avail": "InStock",
+    "section": "men",
+    "src": "men",
+    "url": "/ua/p3083049095-kostyum-muzhskoj-1830dg.html",
+    "desc": "",
+    "images": [
+      "p31-1.jpg",
+      "p31-4.jpg"
+    ],
+    "subcategory": "Костюми",
+    "sizes": []
+  },
+  {
+    "id": "p32",
+    "name": "Костюм спортивний для хлопчика 2647ев р.128-152 New",
+    "sku": "2647ев",
+    "price": 1300.0,
+    "avail": "InStock",
+    "section": "kids",
+    "src": "kids",
+    "url": "/ua/p3147666560-kostyum-sportivnyj-dlya.html",
+    "desc": "",
+    "images": [
+      "p32-4.jpg",
+      "p32-1.jpg"
+    ],
+    "subcategory": "Костюми",
+    "sizes": [
+      "128",
+      "132",
+      "136",
+      "140",
+      "144",
+      "148",
+      "152"
+    ]
+  },
+  {
+    "id": "p33",
+    "name": "Костюм дитячий зі спідницею-шорти 2699ев р.116-140 New",
+    "sku": "2699ев",
+    "price": 1070.0,
+    "avail": "InStock",
+    "section": "kids",
+    "src": "kids",
+    "url": "/ua/p3147614200-kostyum-detskij-yubkoj.html",
+    "desc": "",
+    "images": [
+      "p33-1.jpg",
+      "p33-4.jpg"
+    ],
+    "subcategory": "Костюми",
+    "sizes": [
+      "116",
+      "120",
+      "124",
+      "128",
+      "132",
+      "136",
+      "140"
+    ]
+  },
+  {
+    "id": "p34",
+    "name": "Костюм шкільний на дівчинку 1157юр New",
+    "sku": "1157юр",
+    "price": 870.0,
+    "avail": "InStock",
+    "section": "kids",
+    "src": "kids",
+    "url": "/ua/p3131538760-kostyum-shkolnyj-devochku.html",
+    "desc": "",
+    "images": [
+      "p34-1.jpg",
+      "p34-4.jpg"
+    ],
+    "subcategory": "Шкільний одяг",
+    "sizes": []
+  },
+  {
+    "id": "p35",
+    "name": "Сарафан шкільний на дівчинку 924юр New",
+    "sku": "924юр",
+    "price": 770.0,
+    "avail": "InStock",
+    "section": "kids",
+    "src": "kids",
+    "url": "/ua/p3131532673-sarafan-shkolnyj-devochku.html",
+    "desc": "",
+    "images": [
+      "p35-1.jpg",
+      "p35-4.jpg"
+    ],
+    "subcategory": "Шкільний одяг",
+    "sizes": []
+  },
+  {
+    "id": "p36",
+    "name": "Куртка бомбер підліткова 2608єв р.152-176 New",
+    "sku": "2608ев",
+    "price": 1440.0,
+    "avail": "InStock",
+    "section": "kids",
+    "src": "kids",
+    "url": "/ua/p2939075090-kurtka-bomber-podrostkovaya.html",
+    "desc": "",
+    "images": [
+      "p36-1.jpg",
+      "p36-4.jpg"
+    ],
+    "subcategory": "Куртки",
+    "sizes": [
+      "152",
+      "156",
+      "160",
+      "164",
+      "168",
+      "172",
+      "176"
+    ]
+  },
+  {
+    "id": "p37",
+    "name": "Костюм спортивний підлітковий 2612ев р.152-176 New",
+    "sku": "2612ев",
+    "price": 1450.0,
+    "avail": "InStock",
+    "section": "kids",
+    "src": "kids",
+    "url": "/ua/p2939098544-kostyum-sportivnyj-podrostkovyj.html",
+    "desc": "",
+    "images": [
+      "p37-1.jpg",
+      "p37-4.jpg"
+    ],
+    "subcategory": "Костюми",
+    "sizes": [
+      "152",
+      "156",
+      "160",
+      "164",
+      "168",
+      "172",
+      "176"
+    ]
+  },
+  {
+    "id": "p38",
+    "name": "Костюм дитячий спортивний 2598/3ев р.128-152 New теплий",
+    "sku": "2598/3ев",
+    "price": 1150.0,
+    "avail": "InStock",
+    "section": "kids",
+    "src": "kids",
+    "url": "/ua/p2876375719-kostyum-detskij-sportivnyj.html",
+    "desc": "",
+    "images": [
+      "p38-1.jpg",
+      "p38-4.jpg"
+    ],
+    "subcategory": "Костюми",
+    "sizes": [
+      "128",
+      "132",
+      "136",
+      "140",
+      "144",
+      "148",
+      "152"
+    ]
+  },
+  {
+    "id": "p39",
+    "name": "Сукня шкільне на дівчинку 1379юр New",
+    "sku": "1379юр",
+    "price": 870.0,
+    "avail": "InStock",
+    "section": "kids",
+    "src": "kids",
+    "url": "/ua/p3131527998-plate-shkolnoe-devochku.html",
+    "desc": "",
+    "images": [
+      "p39-1.jpg",
+      "p39-4.jpg"
+    ],
+    "subcategory": "Шкільний одяг",
+    "sizes": []
   }
-};
-
-// Brief 07d: concise storefront copy and one neutral prototype disclosure.
-Object.assign(window.STORE_DATA.i18n.uk, {
-  categoriesText:'Жіночий, чоловічий і дитячий одяг.',
-  newText:'Приклад добірки: товари, ціни та фото умовні.',
-  catalogIntro:'Приклад каталогу: товари, ціни та зображення умовні.',
-  descriptionText:'Приклад товару: назва, ціна та зображення умовні.',
-  demoLine:'Приклад товару — дані та зображення умовні.',
-  wideChoice:'Одяг для родини',
-  wideChoiceText:'Жіночі, чоловічі та дитячі моделі',
-  aboutLead:'У магазині є жіночий, чоловічий і дитячий одяг.'
-});
-Object.assign(window.STORE_DATA.i18n.ru, {
-  categoriesText:'Женская, мужская и детская одежда.',
-  newText:'Пример подборки: товары, цены и фото условные.',
-  catalogIntro:'Пример каталога: товары, цены и изображения условные.',
-  descriptionText:'Пример товара: название, цена и изображение условные.',
-  demoLine:'Пример товара — данные и изображение условные.',
-  sortDefault:'По умолчанию',
-  sortLow:'Сначала дешевле',
-  sortHigh:'Сначала дороже',
-  viewCatalog:'Смотреть каталог',
-  chooseSize:'Выбрать размер'
-  ,wideChoice:'Одежда для семьи'
-  ,wideChoiceText:'Женские, мужские и детские модели'
-  ,aboutLead:'В магазине есть женская, мужская и детская одежда.'
-});
+];
