@@ -8,6 +8,8 @@
   const state = {
     lang: localStorage.getItem('tk-lang') || 'uk',
     cart: JSON.parse(localStorage.getItem('tk-cart-real') || '[]'),
+    favorites: JSON.parse(localStorage.getItem('tk-favorites') || '[]'),
+    compare: JSON.parse(localStorage.getItem('tk-compare') || '[]'),
     page: 1,
     section: '',
     filters: {subcategory: [], size: '', min: '', max: '', sort: 'popular'},
@@ -29,7 +31,9 @@
       returnsText:'Обмін і повернення протягом 14 днів згідно із законодавством України.',
       cartTitle:'Кошик', cartEmpty:'Кошик порожній.', total:'Разом', remove:'Видалити', checkout:'Оформити замовлення', checkoutOff:'У макеті оформлення замовлення вимкнене.', continue:'Перейти до каталогу',
       about:'Про нас', payment:'Оплата і доставка', contacts:'Контакти', information:'Інформація', address:'6 км Овідіопольської дороги, Одеса, Україна', schedule:'Пн–ср 09:00–18:00 · Чт 09:00–17:00 · Пт 10:00–18:00 · Сб 09:00–17:00',
-      notFound:'Сторінку не знайдено', back:'На головну', searchPlaceholder:'Пошук за назвою або артикулом', noSearch:'Нічого не знайдено', added:'Товар додано в кошик', saved:'Додано в обране', compared:'Додано до порівняння'
+      notFound:'Сторінку не знайдено', back:'На головну', searchPlaceholder:'Пошук за назвою або артикулом', noSearch:'Нічого не знайдено', added:'Товар додано в кошик', saved:'Додано в обране', unsaved:'Видалено з обраного', compared:'Додано до порівняння', uncompared:'Видалено з порівняння',
+      heroTitle:'Одяг для всієї родини', heroText:'Жіночий, чоловічий і дитячий одяг від турецьких та українських виробників', heroCta:'Переглянути каталог', deliveryCountry:'по Україні',
+      wideChoice:'Широкий вибір', wideChoiceText:'Жіночий, чоловічий і дитячий одяг в одному магазині', sizesLabel:'Доступні розміри', statusLabel:'Статус', favoritesTitle:'Обране', compareTitle:'Порівняння', favoritesEmpty:'В обраному поки немає товарів.', compareEmpty:'У порівнянні поки немає товарів.', loginOff:'Макет-концепт: вхід вимкнено'
     },
     ru: {
       compare:'Сравнение', favorite:'Избранное', login:'Вход', women:'Женщинам', men:'Мужчинам', kids:'Детям',
@@ -43,7 +47,9 @@
       returnsText:'Обмен и возврат в течение 14 дней согласно законодательству Украины.',
       cartTitle:'Корзина', cartEmpty:'Корзина пуста.', total:'Итого', remove:'Удалить', checkout:'Оформить заказ', checkoutOff:'В макете оформление заказа отключено.', continue:'Перейти в каталог',
       about:'О нас', payment:'Оплата и доставка', contacts:'Контакты', information:'Информация', address:'6 км Овидиопольской дороги, Одесса, Украина', schedule:'Пн–ср 09:00–18:00 · Чт 09:00–17:00 · Пт 10:00–18:00 · Сб 09:00–17:00',
-      notFound:'Страница не найдена', back:'На главную', searchPlaceholder:'Поиск по названию или артикулу', noSearch:'Ничего не найдено', added:'Товар добавлен в корзину', saved:'Добавлено в избранное', compared:'Добавлено в сравнение'
+      notFound:'Страница не найдена', back:'На главную', searchPlaceholder:'Поиск по названию или артикулу', noSearch:'Ничего не найдено', added:'Товар добавлен в корзину', saved:'Добавлено в избранное', unsaved:'Удалено из избранного', compared:'Добавлено в сравнение', uncompared:'Удалено из сравнения',
+      heroTitle:'Одежда для всей семьи', heroText:'Женская, мужская и детская одежда от турецких и украинских производителей', heroCta:'Смотреть каталог', deliveryCountry:'по Украине',
+      wideChoice:'Широкий выбор', wideChoiceText:'Женская, мужская и детская одежда в одном магазине', sizesLabel:'Доступные размеры', statusLabel:'Статус', favoritesTitle:'Избранное', compareTitle:'Сравнение', favoritesEmpty:'В избранном пока нет товаров.', compareEmpty:'В сравнении пока нет товаров.', loginOff:'Макет-концепт: вход отключен'
     }
   };
   const t = key => I[state.lang][key] || key;
@@ -66,6 +72,7 @@
   };
   const disclosure = 'Макет-концепт. Фото, назви та ціни взято з поточного каталогу магазину, оформлення замовлення вимкнене';
   const cartCount = () => state.cart.reduce((sum, item) => sum + item.qty, 0);
+  const selectionCount = key => state[key].length;
 
   function header() {
     const menu = ['women','men','kids'].map(section => {
@@ -73,14 +80,14 @@
       return `<li class="nav-item"><a class="nav-link" href="#/catalog/${section}">${t(section)}</a><div class="mega"><strong>${sectionNames[section]()}</strong>${subs.map(s => `<a href="#/catalog/${section}?sub=${encodeURIComponent(s)}">${esc(subLabel(s))}</a>`).join('')}<a class="mega-all" href="#/catalog/${section}">${t('all')} ${icon('chevron')}</a></div></li>`;
     }).join('');
     return `<div class="preview-strip">${disclosure}</div>
-      <div class="topbar"><div class="container topbar-inner"><button class="text-button" data-lang>${state.lang === 'uk' ? 'UA' : 'RU'}</button><span></span><button class="text-button" data-proto="compare">${t('compare')}</button><button class="text-button" data-proto="favorite">${t('favorite')}</button><button class="text-button" data-proto="login">${t('login')}</button></div></div>
+      <div class="topbar"><div class="container topbar-inner"><button class="text-button" data-lang>${state.lang === 'uk' ? 'UA' : 'RU'}</button><span></span><a href="#/compare">${t('compare')} <b>${selectionCount('compare')}</b></a><a href="#/favorites">${t('favorite')} <b>${selectionCount('favorites')}</b></a><button class="text-button" data-login>${t('login')}</button></div></div>
       <header class="main-header"><div class="container header-inner">
         <button class="icon-button burger" data-menu aria-label="${t('menu')}" aria-expanded="false">${icon('menu')}</button>
         <a class="logo" href="#/" aria-label="ТриКота Одеса"><img src="logo.png" alt="ТриКота Одеса"></a>
         <nav class="desktop-nav" aria-label="${t('catalog')}"><ul>${menu}</ul></nav>
         <div class="header-actions"><button class="icon-button" data-search aria-label="${t('search')}">${icon('search')}</button><a class="icon-button cart-link" href="#/cart" aria-label="${t('cart')}">${icon('cart')}<span>${cartCount()}</span></a></div>
       </div><div class="search-panel" hidden><div class="container"><label><span>${t('search')}</span><input id="search-input" type="search" placeholder="${t('searchPlaceholder')}" autocomplete="off"></label><button class="icon-button" data-search-close aria-label="${t('close')}">×</button><div id="search-results"></div></div></div>
-      <nav class="mobile-nav" hidden>${['women','men','kids'].map(section => `<details><summary>${t(section)}</summary>${[...new Set(products.filter(p=>p.section===section).map(p=>p.subcategory))].map(s=>`<a href="#/catalog/${section}?sub=${encodeURIComponent(s)}">${esc(subLabel(s))}</a>`).join('')}<a href="#/catalog/${section}">${t('all')}</a></details>`).join('')}<a href="#/about">${t('about')}</a><a href="#/delivery">${t('payment')}</a><a href="#/contacts">${t('contacts')}</a></nav></header>`;
+      <nav class="mobile-nav" hidden>${['women','men','kids'].map(section => `<details><summary>${t(section)}</summary>${[...new Set(products.filter(p=>p.section===section).map(p=>p.subcategory))].map(s=>`<a href="#/catalog/${section}?sub=${encodeURIComponent(s)}">${esc(subLabel(s))}</a>`).join('')}<a href="#/catalog/${section}">${t('all')}</a></details>`).join('')}<a href="#/favorites">${t('favorite')} (${selectionCount('favorites')})</a><a href="#/compare">${t('compare')} (${selectionCount('compare')})</a><a href="#/about">${t('about')}</a><a href="#/delivery">${t('payment')}</a><a href="#/contacts">${t('contacts')}</a></nav></header><dialog class="proto-dialog" id="login-dialog"><button class="icon-button dialog-close" data-login-close aria-label="${t('close')}">×</button><p>${t('loginOff')}</p></dialog>`;
   }
 
   function footer() {
@@ -99,7 +106,7 @@
 
   function card(product, badge = '') {
     const label = badge || (product.src === 'new' ? t('new').slice(0,-1) : product.src === 'sale' ? t('sale') : '');
-    return `<article class="product-card" data-product="${product.id}"><a class="product-photo" href="#/product/${product.id}"><img src="${product.images[0]}" alt="${esc(product.name)}">${label ? `<span class="sticker">${esc(label)}</span>` : ''}</a><div class="card-tools"><button class="icon-button" data-wish="${product.id}" aria-label="${t('wishlist')}">${icon('heart')}</button><button class="icon-button" data-compare="${product.id}" aria-label="${t('compare')}">${icon('compare')}</button></div><div class="product-meta"><a class="product-name" href="#/product/${product.id}">${esc(product.name)}</a><span class="product-sku">${t('sku')}: ${esc(product.sku)}</span><strong class="product-price">${money(product.price)}</strong><span class="stock">● ${t('available')}</span><a class="buy-button" href="#/product/${product.id}">${t('buy')}</a></div></article>`;
+    return `<article class="product-card" data-product="${product.id}"><a class="product-photo" href="#/product/${product.id}"><img src="${product.images[0]}" alt="${esc(product.name)}">${label ? `<span class="sticker">${esc(label)}</span>` : ''}</a><div class="card-tools"><button class="icon-button ${state.favorites.includes(product.id)?'active':''}" data-wish="${product.id}" aria-label="${t('wishlist')}" aria-pressed="${state.favorites.includes(product.id)}">${icon('heart')}</button><button class="icon-button ${state.compare.includes(product.id)?'active':''}" data-compare="${product.id}" aria-label="${t('compare')}" aria-pressed="${state.compare.includes(product.id)}">${icon('compare')}</button></div><div class="product-meta"><a class="product-name" href="#/product/${product.id}">${esc(product.name)}</a><span class="product-sku">${t('sku')}: ${esc(product.sku)}</span><strong class="product-price">${money(product.price)}</strong><span class="stock">● ${t('available')}</span><a class="buy-button" href="#/product/${product.id}">${t('buy')}</a></div></article>`;
   }
 
   function shelf(title, items, badge, target) {
@@ -114,13 +121,13 @@
     const sale = products.filter(p => p.src === 'sale');
     const benefits = [
       ['benefit-1-free-delivery.png','freeDelivery','freeDeliveryText'],
-      ['benefit-2-wide-choice.png','deliveryBenefit','deliveryBenefitText'],
+      ['benefit-2-wide-choice.png','wideChoice','wideChoiceText'],
       ['benefit-3-direct-supply.png','direct','directText'],
       ['benefit-4-consultation.png','consult','consultText'],
       ['benefit-5-exchange.png','exchange','exchangeText']
     ];
-    return `<section class="hero container"><div class="hero-slide"><img src="hero-${lang}.png?v=b3" alt="${t('aboutText')}"><button class="hero-arrow left" disabled aria-label="Назад">‹</button><button class="hero-arrow right" disabled aria-label="Далі">›</button><div class="hero-dots"><button class="active" aria-label="Слайд 1"></button></div></div></section>
-      <section class="section container promo-grid">${['women','men','kids'].map(s=>`<a href="#/catalog/${s}"><img src="cat2-${s}-${lang}-960.png?v=b3" alt="${sectionNames[s]()}" loading="eager"></a>`).join('')}<a class="delivery-banner" href="#/delivery"><img src="delivery-${lang}.png?v=b3" alt="${t('payment')}" loading="lazy"></a></section>
+    return `<section class="hero container"><div class="hero-slide"><div class="hero-copy"><h1>${t('heroTitle')}</h1><p>${t('heroText')}</p><a class="primary-button" href="#/catalog/women">${t('heroCta')}</a></div><div class="hero-art" aria-hidden="true"><img src="hero-${lang}.png?v=b10" alt=""></div></div></section>
+      <section class="section container promo-grid">${['women','men','kids'].map(s=>`<a href="#/catalog/${s}"><img src="cat2-${s}-${lang}-960.png?v=b3" alt="${sectionNames[s]()}" loading="eager"></a>`).join('')}<a class="delivery-banner" href="#/delivery"><span class="delivery-copy"><strong>${t('freeDelivery')}<br>${state.lang==='uk'?'від':'от'} 10 000 ₴</strong><span>${t('deliveryBenefitText').replace(/\.$/,'')}<br>${t('deliveryCountry')}</span></span><span class="delivery-art" aria-hidden="true"><img src="delivery-${lang}.png?v=b10" alt=""></span></a></section>
       ${shelf(t('new'),newItems,t('new').slice(0,-1),'#/catalog/women')}
       ${shelf(t('hits'),hits,state.lang === 'uk' ? 'Хіт' : 'Хит','#/catalog/women')}
       ${shelf(t('sale'),sale,t('sale'),'#/catalog/women?sub=sale')}
@@ -165,13 +172,20 @@
     if (!product) return notFound();
     state.gallery = Math.min(state.gallery, product.images.length-1);
     const similar = products.filter(p=>p.section===product.section && p.id!==id).slice(0,8);
-    return `<div class="container page product-page">${crumbs([{label:sectionNames[product.section](),href:`#/catalog/${product.section}`},{label:product.name}])}<div class="product-layout"><div class="gallery"><div class="gallery-main"><img src="${product.images[state.gallery]}" alt="${esc(product.name)}"></div><div class="thumbs">${product.images.map((img,i)=>`<button data-gallery="${i}" class="${i===state.gallery?'active':''}"><img src="${img}" alt="${esc(product.name)} — ${i+1}"></button>`).join('')}</div></div><section class="buybox"><h1>${esc(product.name)}</h1><p class="product-sku">${t('sku')}: ${esc(product.sku)}</p><strong class="pdp-price">${money(product.price)}</strong><p class="stock">● ${t('available')}</p>${product.sizes.length?`<fieldset><legend>${t('chooseSize')}</legend><div class="size-options">${product.sizes.map(s=>`<button data-size="${s}" class="${state.size===s?'active':''}">${s}</button>`).join('')}</div><p class="option-error" aria-live="polite"></p></fieldset>`:`<p class="size-note">${t('sizeAsk')}</p>`}<label class="qty-label">${t('quantity')}<span class="qty"><button data-qty="-1" aria-label="-">${icon('minus')}</button><output>${state.qty}</output><button data-qty="1" aria-label="+">${icon('plus')}</button></span></label><div class="buy-actions"><button class="primary-button" data-add="${product.id}">${t('add')}</button><button class="outline-button" data-wish="${product.id}">${icon('heart')} ${t('wishlist')}</button></div><div class="buy-proof"><span>${t('deliveryBenefitText')}</span><span>${t('exchangeText')}</span></div></section></div><div class="tabs"><details open><summary>${t('description')}</summary><div>${product.desc ? `<p>${esc(product.desc)}</p>` : `<p>${esc(product.name)}</p>`}</div></details><details><summary>${t('delivery')}</summary><div><p>${t('deliveryText')}</p></div></details><details><summary>${t('returns')}</summary><div><p>${t('returnsText')}</p></div></details></div></div>${shelf(t('similar'),similar,'',`#/catalog/${product.section}`)}<div class="mobile-buy"><strong>${money(product.price)}</strong><button class="primary-button" data-add="${product.id}">${t('buy')}</button></div>${footer()}`;
+    return `<div class="container page product-page">${crumbs([{label:sectionNames[product.section](),href:`#/catalog/${product.section}`},{label:product.name}])}<div class="product-layout"><div class="gallery"><div class="gallery-main"><img src="${product.images[state.gallery]}" alt="${esc(product.name)}"></div><div class="thumbs">${product.images.map((img,i)=>`<button data-gallery="${i}" class="${i===state.gallery?'active':''}"><img src="${img}" alt="${esc(product.name)} — ${i+1}"></button>`).join('')}</div></div><section class="buybox"><h1>${esc(product.name)}</h1><p class="product-sku">${t('sku')}: ${esc(product.sku)}</p><strong class="pdp-price">${money(product.price)}</strong><p class="stock">● ${t('available')}</p>${product.sizes.length?`<fieldset><legend>${t('chooseSize')}</legend><div class="size-options">${product.sizes.map(s=>`<button data-size="${s}" class="${state.size===s?'active':''}">${s}</button>`).join('')}</div><p class="option-error" aria-live="polite"></p></fieldset>`:`<p class="size-note">${t('sizeAsk')}</p>`}<label class="qty-label">${t('quantity')}<span class="qty"><button data-qty="-1" aria-label="-">${icon('minus')}</button><output>${state.qty}</output><button data-qty="1" aria-label="+">${icon('plus')}</button></span></label><div class="buy-actions"><button class="primary-button" data-add="${product.id}">${t('add')}</button><button class="outline-button ${state.favorites.includes(product.id)?'active':''}" data-wish="${product.id}" aria-pressed="${state.favorites.includes(product.id)}">${icon('heart')} ${t('wishlist')}</button></div><div class="buy-proof"><span>${t('deliveryBenefitText')}</span><span>${t('exchangeText')}</span></div></section></div><div class="tabs"><details open><summary>${t('description')}</summary><div><dl class="product-facts"><div><dt>${t('sku')}</dt><dd>${esc(product.sku)}</dd></div><div><dt>${t('sizesLabel')}</dt><dd>${product.sizes.length?product.sizes.map(esc).join(', '):t('sizeAsk')}</dd></div><div><dt>${t('statusLabel')}</dt><dd class="stock">● ${t('available')}</dd></div></dl></div></details><details><summary>${t('delivery')}</summary><div><p>${t('deliveryText')}</p></div></details><details><summary>${t('returns')}</summary><div><p>${t('returnsText')}</p></div></details></div></div>${shelf(t('similar'),similar,'',`#/catalog/${product.section}`)}<div class="mobile-buy"><strong>${money(product.price)}</strong><button class="primary-button" data-add="${product.id}">${t('buy')}</button></div>${footer()}`;
   }
 
   function cartPage() {
     const entries = state.cart.map((item,index)=>({item,index,product:products.find(p=>p.id===item.id)})).filter(x=>x.product);
     const total = entries.reduce((sum,x)=>sum+x.product.price*x.item.qty,0);
     return `<div class="container page narrow">${crumbs([{label:t('cartTitle')}])}<h1>${t('cartTitle')}</h1>${entries.length?`<div class="cart-list">${entries.map(({item,index,product})=>`<article class="cart-item"><img src="${product.images[0]}" alt="${esc(product.name)}"><div><a href="#/product/${product.id}">${esc(product.name)}</a><span>${t('sku')}: ${esc(product.sku)}${item.size?` · ${t('size')}: ${item.size}`:''}</span></div><div class="qty"><button data-cart-qty="-1" data-index="${index}">${icon('minus')}</button><output>${item.qty}</output><button data-cart-qty="1" data-index="${index}">${icon('plus')}</button></div><strong>${money(product.price*item.qty)}</strong><button class="icon-button" data-remove="${index}" aria-label="${t('remove')}">${icon('trash')}</button></article>`).join('')}</div><div class="cart-total"><span>${t('total')}</span><strong>${money(total)}</strong><button class="primary-button" data-checkout>${t('checkout')}</button><p id="checkout-note" hidden>${t('checkoutOff')}</p></div>`:`<div class="empty"><h2>${t('cartEmpty')}</h2><a class="primary-button" href="#/catalog/women">${t('continue')}</a></div>`}</div>${footer()}`;
+  }
+
+  function selectionPage(type) {
+    const items = state[type].map(id=>products.find(p=>p.id===id)).filter(Boolean);
+    const title = type === 'favorites' ? t('favoritesTitle') : t('compareTitle');
+    const emptyText = type === 'favorites' ? t('favoritesEmpty') : t('compareEmpty');
+    return `<div class="container page selection-page">${crumbs([{label:title}])}<h1>${title}</h1>${items.length?`<div class="catalog-grid">${items.map(p=>card(p)).join('')}</div>`:`<div class="empty"><h2>${emptyText}</h2><a class="primary-button" href="#/catalog/women">${t('continue')}</a></div>`}</div>${footer()}`;
   }
 
   function infoPage(type) {
@@ -192,6 +206,16 @@
     localStorage.setItem('tk-cart-real', JSON.stringify(state.cart));
     renderShell();
   }
+  function toggleSelection(type, id) {
+    const list = state[type];
+    const index = list.indexOf(id);
+    const added = index === -1;
+    if (added) list.push(id); else list.splice(index, 1);
+    localStorage.setItem(type === 'favorites' ? 'tk-favorites' : 'tk-compare', JSON.stringify(list));
+    renderShell();
+    renderMain();
+    toast(t(type === 'favorites' ? (added?'saved':'unsaved') : (added?'compared':'uncompared')));
+  }
   function toast(message) {
     const node = $('#toast');
     node.textContent = message;
@@ -206,13 +230,14 @@
     $('[data-search]')?.addEventListener('click', () => {const panel=$('.search-panel');panel.hidden=false;setTimeout(()=>$('#search-input')?.focus(),0);});
     $('[data-search-close]')?.addEventListener('click', () => {$('.search-panel').hidden=true;});
     $('#search-input')?.addEventListener('input', e => {const q=e.target.value.trim().toLowerCase();const result=products.filter(p=>p.name.toLowerCase().includes(q)||p.sku.toLowerCase().includes(q)).slice(0,6);$('#search-results').innerHTML=q?(result.length?result.map(p=>`<a href="#/product/${p.id}"><img src="${p.images[0]}" alt=""><span>${esc(p.name)}</span><strong>${money(p.price)}</strong></a>`).join(''):`<p>${t('noSearch')}</p>`):'';});
-    $$('[data-proto]').forEach(b=>b.addEventListener('click',()=>toast(t(b.dataset.proto==='compare'?'compared':b.dataset.proto==='favorite'?'saved':'login'))));
+    $('[data-login]')?.addEventListener('click',()=>$('#login-dialog')?.showModal());
+    $('[data-login-close]')?.addEventListener('click',()=>$('#login-dialog')?.close());
   }
 
   function bindDynamic() {
     $$('[data-slide]').forEach(button=>button.addEventListener('click',()=>{const rail=document.getElementById(button.dataset.slide);rail.scrollBy({left:+button.dataset.dir*rail.clientWidth*.82,behavior:'smooth'});}));
-    $$('[data-wish]').forEach(button=>button.addEventListener('click',e=>{e.preventDefault();toast(t('saved'));}));
-    $$('[data-compare]').forEach(button=>button.addEventListener('click',e=>{e.preventDefault();toast(t('compared'));}));
+    $$('[data-wish]').forEach(button=>button.addEventListener('click',e=>{e.preventDefault();toggleSelection('favorites',button.dataset.wish);}));
+    $$('[data-compare]').forEach(button=>button.addEventListener('click',e=>{e.preventDefault();toggleSelection('compare',button.dataset.compare);}));
     $$('[data-sub]').forEach(input=>input.addEventListener('change',()=>{state.filters.subcategory=$$('[data-sub]:checked').map(x=>x.dataset.sub);state.page=1;renderMain();}));
     $$('[data-filter]').forEach(input=>input.addEventListener('change',()=>{state.filters[input.dataset.filter]=input.value;state.page=1;renderMain();}));
     $$('[data-filter="min"],[data-filter="max"]').forEach(input=>input.addEventListener('input',()=>{clearTimeout(input._timer);input._timer=setTimeout(()=>{state.filters[input.dataset.filter]=input.value;state.page=1;renderMain();},350);}));
@@ -234,12 +259,21 @@
     else if(/^\/catalog\/(women|men|kids)$/.test(path)) html=catalog(path.split('/').pop(),params);
     else if(path.startsWith('/product/')) html=productPage(path.split('/').pop());
     else if(path==='/cart') html=cartPage();
+    else if(path==='/favorites') html=selectionPage('favorites');
+    else if(path==='/compare') html=selectionPage('compare');
     else if(['/about','/delivery','/returns','/contacts'].includes(path)) html=infoPage(path.slice(1));
     else html=notFound();
     $('#app').innerHTML=html;
     bindDynamic();
   }
   function render() {clearTimeout(toast.timer);$('#toast')?.classList.remove('show');renderShell();renderMain();}
-  window.addEventListener('hashchange',()=>{state.gallery=0;state.size='';state.qty=1;render();window.scrollTo(0,0);});
+  function resetRouteScroll() {
+    const root = document.documentElement;
+    const previous = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0,0);
+    requestAnimationFrame(()=>{root.style.scrollBehavior=previous;});
+  }
+  window.addEventListener('hashchange',()=>{state.gallery=0;state.size='';state.qty=1;render();resetRouteScroll();});
   render();
 })();
